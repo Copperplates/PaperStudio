@@ -1,126 +1,149 @@
 <div align="center">
 
-<img src="assets/PaperStudio.ico" width="84" height="84" alt="PaperStudio Logo" />
+<img src="assets/PaperStudio.png" width="88" height="88" alt="PaperStudio" />
 
 # PaperStudio
 
-**Stop alt-tabbing between your PDF reader, translator, notes app, and AI chat.**  
-A local-first desktop workbench for bilingual academic paper reading, structured note-taking, AI tutoring, and cross-paper knowledge synthesis.
+**A Local-First Bilingual Research Reading & Knowledge Synthesis Workbench**
 
-[English](README.md) | [简体中文](README_CN.md)
+Unifying side-by-side PDF reading, layout-preserving translation, structured Markdown notes, context-aware AI tutoring, and cross-paper synthesis in a single native desktop workspace.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue.svg)](#quick-start)
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB.svg)](#run-from-source)
-[![React 18](https://img.shields.io/badge/Frontend-React%2018%20%2B%20PDF.js-61DAFB.svg)](#run-from-source)
+<p>
+  <a href="README.md"><strong>English</strong></a> ·
+  <a href="README_CN.md">简体中文</a>
+</p>
+
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4F46E5?style=flat-square" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-1E293B?style=flat-square" alt="Windows" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI%20%2B%20PyMuPDF-0F766E?style=flat-square" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Frontend-React%2018%20%2B%20PDF.js-0284C7?style=flat-square" alt="React + PDF.js" />
+</p>
 
 </div>
 
 ---
 
-## Why PaperStudio?
+## Motivation
 
-Reading an English research paper usually forces you to juggle **4 disconnected windows**:
+Deep literature reading is rarely bottlenecked by access to PDFs—it is bottlenecked by **context fragmentation**.
 
-| The Old Way (Constant Context Switching) | The PaperStudio Way (All-in-One Workbench) |
-| :--- | :--- |
-| Open English PDF in Zotero / browser | **Dual-pane synchronized EN ⇄ ZH reader** (keeps formulas & figures intact) |
-| Copy-paste paragraphs into a web translator | **Built-in & `pdf2zh` layout-preserving translation** with live progress & zero-key Bing option |
-| Copy-paste context into ChatGPT every time you're stuck | **Context-aware AI Tutor** (text selection + area snip for figures/equations + your own research profile) |
-| Maintain isolated notes in Obsidian/Notion & forget connections | **Live Markdown notes** + **Knowledge Graph** + **Comparison Matrix** (exports Markdown & LaTeX) |
+In a typical research workflow, reading a single paper requires juggling four disconnected environments: a PDF viewer for the original text, a separate tool for translation, a chat window where you repeatedly paste equations and background context, and an external editor for notes that quickly drift out of sync with the rest of your library. After thirty papers, you accumulate isolated highlights rather than a coherent map of the field.
+
+**PaperStudio** consolidates the complete literature reading loop—**Read → Annotate → Question → Synthesize**—into one local-first desktop application designed around how researchers actually work.
+
+```mermaid
+flowchart LR
+    A["Sources<br/>Local PDFs · Zotero (Read-Only)<br/>Markdown Vault · arXiv"] --> B["Bilingual Reader<br/>EN ⇄ ZH Page Sync<br/>Highlights · Snip · TOC · Search"]
+    B --> C["Understanding & Notes<br/>Context-Aware AI Tutor<br/>Live Markdown · CSL Citations"]
+    C --> D["Cross-Paper Synthesis<br/>Knowledge Graph (SVG/PNG)<br/>Comparison Matrix (LaTeX/MD)<br/>Library-Wide Q&A"]
+```
 
 ---
-
-## Screenshots
-
-> Drop your screenshots into `docs/screenshots/` and uncomment the lines below before publishing:
-> - `docs/screenshots/dual_reader.png` — Dual-pane bilingual PDF reader, highlights & AI companion
-> - `docs/screenshots/knowledge_graph.png` — Interactive cross-paper Knowledge Graph
-> - `docs/screenshots/comparison_matrix.png` — Multi-paper Comparison Matrix with LaTeX export
 
 <!--
-![Dual-Pane Bilingual Reader](docs/screenshots/dual_reader.png)
-![Knowledge Graph](docs/screenshots/knowledge_graph.png)
-![Comparison Matrix](docs/screenshots/comparison_matrix.png)
--->
+## Preview
+
+<p align="center">
+  <img src="docs/screenshots/dual_reader.png" alt="Dual-Pane Bilingual Reader" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/knowledge_graph.png" alt="Cross-Paper Knowledge Graph" width="49%" />
+  <img src="docs/screenshots/comparison_matrix.png" alt="Literature Comparison Matrix" width="49%" />
+</p>
 
 ---
+-->
 
-## Core Features
+## Key Capabilities
 
-### 1. Dual-Pane Synchronized Bilingual PDF Reader
-- **Side-by-side EN ⇄ ZH reading** with page-accurate synchronized scrolling, zooming, and optional independent scroll lock.
-- **Fit-to-width auto-scaling** & **3 freely draggable splitters** (Library | EN PDF | ZH PDF | AI & Notes), plus **Focus Mode (`F`)** and **Fullscreen (`F11`)**.
-- **Text Select (`V`) & Area Snip (`S`)**: copy text, crop high-DPI screenshots of formulas/diagrams, or send directly to AI.
-- **Zotero 7-inspired workflow**: multi-tab reading, unified `TOC | Annotations | Bookmarks | Search (Ctrl+F)` drawer, 4-color persistent highlights with Undo, one-click **Export Annotations to Notes**, and **CSL Citations** (GB/T 7714, IEEE, APA, BibTeX).
+### Synchronized Bilingual Reading
+- **Page-Anchored EN ⇄ ZH Sync**: Synchronizes scrolling, page navigation, and zoom by actual page index and intra-page ratio, with optional independent scrolling and page-offset calibration when original and translated page counts differ.
+- **Layout-Preserving Translation**: Integrates directly with local `pdf2zh` / `babeldoc` (streaming real-time progress, supporting custom OpenAI-compatible models as well as keyless Bing/Google services) and includes a built-in PyMuPDF fallback with TeX/LaTeX math-font protection and custom bilingual glossary support.
+- **Ergonomic Desktop Layout**: Adaptive fit-to-width rendering, three freely resizable splitters (Library, EN/ZH divider, Workbench), Focus Mode (`F`), native Fullscreen (`F11`), and eye-friendly canvas tones that never alter original PDF pixels.
 
-### 2. Foolproof Translation Setup (`pdf2zh` + Built-in Engine)
-- **Live readiness indicator & 1-click self-check** in Settings.
-- Supports **3 translation modes**: reuse your **AI model** (highest academic quality), **free zero-key Bing** (via `pdf2zh`), or **Google** (via `pdf2zh`).
-- **Real-time progress bar** for both `pdf2zh` / `babeldoc` and the built-in PyMuPDF layout-preserving engine (with LaTeX math-font protection & custom bilingual glossary).
+### Deep Annotation & Citation Workflow
+- **Multi-Tab Parallel Reading**: Open multiple papers concurrently with independent scroll positions, zoom states, AI threads, and note drafts; supports `Ctrl+Tab`, `Ctrl+W`, and `Ctrl+Shift+T` tab restoration.
+- **Unified Navigation Drawer**: Single switchable panel for Document Outline (TOC), 4-Color Persistent Highlights (with color filtering, inline comments, undoable deletion, and deduplicated export to notes), Page Bookmarks, and In-PDF Full-Text Search (`Ctrl+F`).
+- **Accurate CSL Citations**: Powered by `citeproc-py` for **GB/T 7714**, **IEEE**, **APA**, and **BibTeX** with live preview and missing-field warnings—never fabricates authors, years, or venues.
 
-### 3. Unified Local Library & Seamless Integrations
-- **4 paper sources in one place**: Local PDF / folder drag-and-drop, **Zotero local library** (read-only snapshot — never locks or modifies your Zotero DB), **Markdown / Obsidian Vault**, and **arXiv search & download**.
-- **Continue Reading** with furthest-page tracking (never auto-marks papers as read just by scrolling to the end).
+### Context-Aware AI Reading Companion
+- **Text & Visual Selection**: Switch between Text Select (`V`) and Area Snip (`S`) to capture equations, architecture diagrams, or tables at high DPI and send them directly to multimodal models (Vision) or copy to clipboard.
+- **Transparent Context Control**: Explicitly toggle what is sent per query—current page text, selected passage, snipped image, and your optional personal research profile—so you stay in full control of accuracy and privacy.
+- **OpenAI-Compatible & Local Models**: Works with DeepSeek, Gemini, OpenAI, or fully offline Ollama endpoints; includes an optional local handoff bridge for external agent workflows.
 
-### 4. Context-Aware AI Tutor & Live Markdown Notes
-- Works with any **OpenAI-compatible API** (DeepSeek, Gemini, OpenAI, local Ollama) with optional **multimodal vision** for snipped figures & equations.
-- Optional **Research Profile** so the AI compares papers against *your* research direction.
-- **Edit / Split / Preview** Markdown notes with auto-save, conflict protection, custom new-note templates, and clickable `[p.X]` page anchors.
+### Cross-Paper Synthesis
+- **Knowledge Graph**: Dynamically connects papers across your library via topics, shared tags, and `[[wikilinks]]`. Click any node to focus its direct neighborhood and inspect relationship reasons; export clean **SVG** or **2× PNG** figures with legend.
+- **Comparison Matrix**: Build structured multi-paper comparison tables from your library or currently open tabs, customize dimensions, AI-fill blank cells while preserving manual edits, auto-save continuously, and export directly to **Markdown** or **LaTeX (`booktabs`)** for Related Work sections.
+- **Library-Wide Search & Synthesis Q&A**: Full-text search across Markdown notes and PDFs with direct page jump, plus cross-paper AI synthesis with traceable source citations.
 
-### 5. Connect Your Whole Library
-- **Knowledge Graph**: visualize papers by topic, tags, and `[[wikilinks]]`, focus neighbors, and export clean **SVG / 2x PNG**.
-- **Comparison Matrix**: customize comparison dimensions, AI-fill blank cells, auto-save edits, and copy/export **Markdown** or **LaTeX `booktabs`** tables for your Related Work section.
-- **Library-Wide Search & Cross-Paper AI Q&A** + **`Ctrl+K` Command Palette** + **Offline OCR** detection for scanned PDFs.
+### Local-First Architecture & Interoperability
+- **Unified Local Catalog**: Combines local PDFs/folders, Markdown/Obsidian vaults, arXiv search & download, and **Zotero** (accessed via a temporary read-only SQLite snapshot—never locks or mutates your Zotero database).
+- **Safe Markdown Notes**: Edit, Split, and Preview modes with formatting toolbar, 800ms debounced auto-save, external-edit conflict resolution, automatic backups, custom new-note templates (`{title}`, `{date}`, `{source}`), and clickable `[p.X]` page links.
+- **Privacy & Offline Resilience**: API keys are encrypted at rest via Windows DPAPI (`CryptProtectData`); reading, annotating, notes, and scanned-PDF offline OCR detection work completely offline.
 
 ---
 
 ## Quick Start
 
-### Option A: Windows Installer (Recommended — Zero Setup)
-1. Download `PaperStudio-Setup.exe` from the [**GitHub Releases**](../../releases) page.
-2. Run the installer and launch **PaperStudio** from your Desktop or Start Menu (no console window, no Python/Node required).
-3. Drag & drop any PDF into the window to start reading immediately!
+### Windows Installer (Recommended)
+1. Download `PaperStudio-Setup.exe` from [**Releases**](../../releases).
+2. Run the installer and launch **PaperStudio** from the Desktop or Start Menu (native WebView2 GUI, no console window, no runtime setup required).
+3. Drag and drop any PDF or folder into the window—or connect your existing Zotero / Markdown library—to begin reading.
 
-### Option B: Run from Source (Developers)
+### Run from Source
 
-**Prerequisites**: Python 3.10+ and Node.js 18+
+**Requirements**: Python 3.10+ · Node.js 18+
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/PaperStudio.git
+git clone https://github.com/Copperplates/PaperStudio.git
 cd PaperStudio
 
-# 2. Install Python dependencies
 pip install -r requirements.txt
 
-# 3. Build the frontend
 cd frontend
 npm install
 npm run build
 cd ..
 
-# 4. Launch native desktop window (add --web for browser mode)
+# Launch native desktop window (pass --web to open in browser)
 python desktop.py
 ```
 
-### Build Windows Installer Yourself
+### Build Windows Distribution
 ```powershell
-# Builds standalone PaperStudio.exe (PyInstaller) + PaperStudio-Setup.exe (Inno Setup)
 powershell -ExecutionPolicy Bypass -File pack.ps1
 ```
+Produces a standalone `dist/PaperStudio/PaperStudio.exe` (PyInstaller) and `dist/PaperStudio-Setup.exe` (Inno Setup).
 
 ---
 
-## Privacy & Local-First Design
+## Keyboard Shortcuts
 
-- **100% Local Data**: Your PDFs, Markdown notes, highlights, bookmarks, and reading history stay on your own machine (`%LOCALAPPDATA%\PaperStudio`).
-- **Encrypted Credentials**: API keys are stored using Windows DPAPI (`CryptProtectData`), never saved in plaintext.
-- **Read-Only Zotero Access**: Zotero is queried via a temporary read-only snapshot; your original `zotero.sqlite` is never modified.
-- **Explicit AI Sharing**: Nothing is sent to external APIs unless you explicitly ask the AI, run LLM translation, or trigger AI matrix extraction.
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl+K` | Open Command Palette (search commands & papers) |
+| `Ctrl+O` | Open local PDF(s) |
+| `Ctrl+F` / `Ctrl+Shift+F` | Search current PDF / Library-wide search |
+| `V` / `S` | Switch between Text Select and Area Snip |
+| `H` | Highlight current selection with last-used color |
+| `Ctrl+0` | Reset zoom to Fit-to-Width |
+| `Ctrl+Enter` | Send current selection or snip to AI Tutor |
+| `F` / `F11` | Toggle Focus Mode / Native Fullscreen |
+| `Ctrl+Tab` / `Ctrl+W` / `Ctrl+Shift+T` | Switch / Close / Reopen paper tabs |
+| `Ctrl+S` | Force-save current Markdown note |
+| `Esc` | Clear selection, close popover, or exit temporary mode |
+
+---
+
+## Tech Stack
+
+- **Desktop Shell**: PyWebView (Windows Edge WebView2) · PyInstaller · Inno Setup
+- **Backend**: FastAPI · Uvicorn · PyMuPDF (`fitz`) · SQLite · `citeproc-py` · OpenAI SDK
+- **Frontend**: React 18 · TypeScript · Vite · Tailwind CSS · `pdfjs-dist` · KaTeX · Lucide
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE). Contributions, issues, and feature requests are welcome!
+MIT License — see [LICENSE](LICENSE) for details.

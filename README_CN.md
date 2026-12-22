@@ -1,119 +1,149 @@
 <div align="center">
 
-<img src="assets/PaperStudio.ico" width="84" height="84" alt="PaperStudio Logo" />
+<img src="assets/PaperStudio.png" width="88" height="88" alt="PaperStudio" />
 
 # PaperStudio
 
-**告别读论文时在 PDF 阅读器、翻译软件、笔记软件和 AI 网页之间反复横跳。**  
-一款**本地优先（Local-First）**的桌面科研工作台，把中英双栏对照精读、高亮批注、AI 伴读、Markdown 笔记与跨论文知识整理合四为一。
+**本地优先的双语科研文献精读与知识串联桌面工作台**
 
-[English](README.md) | [简体中文](README_CN.md)
+将双栏英中对照阅读、版式保留翻译、结构化 Markdown 笔记、上下文感知 AI 伴读与跨论文知识整理融于一个原生桌面窗口。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue.svg)](#快速开始)
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB.svg)](#从源码运行开发者)
-[![React 18](https://img.shields.io/badge/Frontend-React%2018%20%2B%20PDF.js-61DAFB.svg)](#从源码运行开发者)
+<p>
+  <a href="README.md">English</a> ·
+  <a href="README_CN.md"><strong>简体中文</strong></a>
+</p>
+
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4F46E5?style=flat-square" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-1E293B?style=flat-square" alt="Windows" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI%20%2B%20PyMuPDF-0F766E?style=flat-square" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Frontend-React%2018%20%2B%20PDF.js-0284C7?style=flat-square" alt="React + PDF.js" />
+</p>
 
 </div>
 
 ---
 
-## 为什么做 PaperStudio？
+## 为什么做 PaperStudio
 
-平时精读一篇英文顶会论文，往往要同时开 **4 个互不连通的软件**，思路频繁被打断：
+深度阅读英文学术文献时，真正拖慢效率的往往不是缺少工具，而是**认知与上下文的频繁割裂**。
 
-| 以前的痛点（来回切窗口） | PaperStudio 的解法（一站式工作台） |
-| :--- | :--- |
-| 在 Zotero / 浏览器里看英文原版 PDF | **双栏英中同步对照阅读器**，完整保留公式与图表，拖拽分栏实时自适应宽度 |
-| 一段段复制粘贴到网页翻译器 | **傻瓜式保版翻译**：支持无缝调用本地 `pdf2zh`（带实时进度与免费免密钥 Bing 选项）及内置数学字体保护引擎 |
-| 遇到不懂的公式/架构图，截图切去问 ChatGPT，还要反复交代背景 | **懂你研究背景的 AI 伴读**：划词或框选公式/架构图直接发给 AI，支持自定义研究背景与多模态看图 |
-| 在 Obsidian / Word 里零散记笔记，读完几十篇根本串不起来 | **双向同步 Markdown 笔记 + 跨论文知识图谱 + 文献对比矩阵**（一键导出 Markdown / LaTeX 表格） |
+在常见的科研工作流中，精读一篇论文需要同时在四个彼此隔离的窗口之间切换：在 PDF 阅读器里看英文原文、在翻译软件里核对中文、截图或复制公式到网页大模型里追问（且每次都要重新交代背景）、再切回笔记软件整理要点。读完几十篇之后，留下的往往是零散的摘录，难以形成对领域脉络的整体把握。
+
+**PaperStudio** 将完整的文献精读闭环——**阅读（Read）→ 标注（Annotate）→ 追问（Question）→ 串联（Synthesize）**——整合进同一个本地优先的原生桌面工作台中，让注意力始终停留在论文本身。
+
+```mermaid
+flowchart LR
+    A["多源文献接入<br/>本地 PDF · Zotero（只读）<br/>Markdown 笔记库 · arXiv"] --> B["双栏同步阅读器<br/>英文 ⇄ 中文按页同步<br/>高亮 · 框选 · 目录 · 查找"]
+    B --> C["深度理解与沉淀<br/>上下文可控 AI 伴读<br/>双向 Markdown · CSL 引用"]
+    C --> D["跨论文知识串联<br/>知识图谱（SVG/PNG）<br/>文献对比矩阵（LaTeX/MD）<br/>全库检索与综合问答"]
+```
 
 ---
-
-## 界面预览
-
-> 发布前可将你的实际软件截图放进 `docs/screenshots/` 目录，然后取消下方注释即可展示：
-> - `docs/screenshots/dual_reader.png` — 双栏英中同步精读、高亮批注与 AI 伴读
-> - `docs/screenshots/knowledge_graph.png` — 跨论文知识图谱
-> - `docs/screenshots/comparison_matrix.png` — 多论文横向对比矩阵
 
 <!--
-![双栏精读工作台](docs/screenshots/dual_reader.png)
-![跨论文知识图谱](docs/screenshots/knowledge_graph.png)
-![文献对比矩阵](docs/screenshots/comparison_matrix.png)
--->
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/dual_reader.png" alt="双栏同步精读工作台" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/knowledge_graph.png" alt="跨论文知识图谱" width="49%" />
+  <img src="docs/screenshots/comparison_matrix.png" alt="多论文横向对比矩阵" width="49%" />
+</p>
 
 ---
+-->
 
-## 核心特性
+## 核心能力
 
-### 1. 双栏英中同步精读（参考 Zotero 7 高效交互）
-- **像素级同步对照**：按实际页码 + 页内相对位置同步滚动与缩放，也可随时解锁独立翻页或设置译文页码偏移。
-- **全分栏自由拖拽**：左侧文献库、中间英/中分栏、右侧 AI/笔记栏全部支持拖拽调节（双击复位），默认**适宽不截断**，支持 **专注阅读 (`F`)** 与 **原生全屏 (`F11`)**。
-- **选字 (`V`) + 框选范围 (`S`)**：支持复制文字、4 色持久化高亮（带撤销恢复）、**框选公式或架构图复制高清截图 / 发给 AI 看图**。
-- **Zotero 7 风格细节**：多标签页并行精读（保留每篇独立阅读位置）、统一左侧「目录 | 批注 | 书签 | 查找 (`Ctrl+F`)」抽屉、**从批注一键生成笔记**、以及 **GB/T 7714 国标 / IEEE / APA / BibTeX** 标准引用生成。
+### 双栏同步精读与版式保留翻译
+- **按页锚定的英中同步**：基于实际页码与页内相对位置同步滚动与缩放，支持解除同步独立翻页，并在原文与译文页数存在差异时设置页码偏移。
+- **双引擎学术保版翻译**：原生对接本地 `pdf2zh` / `babeldoc`（实时流式展示翻译进度，支持透传自定义大模型接口或免密钥 Bing/Google 翻译）；同时内置基于 PyMuPDF 的保版翻译引擎，具备 TeX/LaTeX 数学字体保护与自定义双语术语表支持。
+- **高自由度阅读布局**：默认自适应栏宽不截断，支持三处分栏自由拖拽（文献库、英中分隔线、右侧工作区），提供专注阅读（`F`）、原生全屏（`F11`）及不改变原图色彩的护眼画布底色。
 
-### 2. 傻瓜式保版翻译配置（支持 `pdf2zh` 实时进度）
-- 设置页提供 **🟢 实时就绪状态灯 + 一键自检 + 原生「浏览选择 `pdf2zh.exe`」按钮**。
-- 支持 **3 种傻瓜模式**：跟随你的 AI 模型（学术质量最高）、**Bing 免费免密钥翻译**（国内直连可用，需 `pdf2zh`）、Google 免密钥翻译。
-- 支持 **翻译本页 / 翻译 3 页 / 翻译整篇 / 失败页单独重试**，并支持自定义双语术语表。
+### 深度批注、多标签与规范引用
+- **多标签并行阅读**：同时打开多篇论文，独立记忆每篇的阅读位置、缩放、对话与笔记草稿；支持 `Ctrl+Tab`、`Ctrl+W` 与 `Ctrl+Shift+T` 恢复关闭标签。
+- **统一左侧导航抽屉**：将章节目录（TOC）、4 色持久化高亮（支持颜色筛选、批注备注、删除撤销与按筛选导出笔记）、页面书签及页内全文查找（`Ctrl+F`）整合在单一可切换面板中。
+- **严谨的 CSL 引用生成**：基于 `citeproc-py` 生成 **GB/T 7714**、**IEEE**、**APA** 与 **BibTeX** 引用，提供预览与缺失字段提醒，绝不自动编造作者、年份或出处。
 
-### 3. 统一本地文献库，无缝打通你的现有习惯
-- **四种文献来源统一管理**：拖拽本地单篇/整文件夹 PDF、**只读接入本地 Zotero 库**（绝不锁库、不修改原库，支持一键匹配附件）、**Markdown / Obsidian 笔记库**、**arXiv 关键词检索与下载**。
-- 首页「继续阅读」记录最远阅读页数，移除记录不删除原文件。
+### 上下文可控的 AI 科研伴读
+- **选字与高清框选**：在选字模式（`V`）与框选范围模式（`S`）之间快速切换，直接截取复杂公式、系统架构图或实验表格，支持复制高清截图或直接发送给多模态视觉模型拆解。
+- **透明的发送范围控制**：每次提问均可独立勾选是否附带当前页原文、选中片段、框选截图及可选的「个人研究背景」，准确可控。
+- **开放模型生态**：兼容 DeepSeek、Gemini、OpenAI 及本地离线 Ollama 等所有 OpenAI 协议接口，并保留与外部智能体协作的本地上下文桥接能力。
 
-### 4. 懂你研究方向的 AI 伴读 & 安全笔记系统
-- 兼容任意 **OpenAI 协议大模型接口**（DeepSeek、Gemini、OpenAI、本地 Ollama 等），支持自定义「我的研究背景」与多模态看图开关。
-- Markdown 笔记支持 **编辑 / 分屏 / 预览**、格式工具栏、800ms 自动防抖保存、外部修改冲突检测与历史备份、自定义新建笔记模板，预览点击 `[p.X]` 页码可跳回原文。
+### 跨论文知识串联与综述辅助
+- **跨论文知识图谱**：基于主题、共享标签与笔记 `[[双链]]` 自动构建文献关联网络；单击节点聚焦直接邻居并展示关联依据，支持导出带图例的矢量 **SVG** 与 2× 高清 **PNG**。
+- **多论文横向对比矩阵**：支持从文献库或当前已打开标签页快速建表、自定义对比维度、AI 仅填充空白单元格以保护手工内容、自动保存，并一键复制或另存为 **Markdown / LaTeX（`booktabs`）** 表格，直接服务于 Related Work 写作。
+- **全库检索与跨论文问答**：覆盖笔记与 PDF 全文的本地检索（点击直达命中页）与带出处编号的跨论文综合回答；内置 `Ctrl+K` 全局命令面板与扫描版 PDF 离线 OCR 检测。
 
-### 5. 把整个文献库真正“串起来”
-- **知识图谱**：按主题、共享标签与 `[[双链]]` 自动串联全库，单击聚焦直接关联论文，支持导出 **SVG / 2x 高清 PNG**。
-- **文献对比矩阵**：勾选多篇论文、自由增删对比维度、AI 仅填充空白项（保护手工内容）、自动保存并一键复制/另存为 **Markdown / LaTeX `booktabs`** 表格。
-- **全库搜索与跨论文 AI 问答** + **`Ctrl+K` 全局命令面板** + **扫描版 PDF 离线 OCR 检测**。
+### 本地优先与零数据锁定
+- **统一本地文献目录**：统一管理本地 PDF/文件夹、Markdown/Obsidian 笔记库、arXiv 检索下载以及 **Zotero 本地库**（通过只读快照读取，绝不锁库或修改 Zotero 原始数据库）。
+- **可靠的 Markdown 笔记系统**：支持编辑 / 分屏 / 预览三模式、格式工具栏、800ms 防抖自动保存、外部修改冲突检测与历史备份、自定义新建笔记模板（`{title}` / `{date}` / `{source}`），以及预览内 `[p.X]` 页码回跳原文。
+- **隐私边界清晰**：API 密钥通过 Windows DPAPI 系统级加密存储；文献阅读、批注、笔记与基础检索完全离线可用，仅在用户主动触发 AI 或云端翻译时对外发送对应内容。
 
 ---
 
 ## 快速开始
 
-### 方式一：直接下载 Windows 安装版（推荐，零环境依赖）
-1. 前往本仓库右侧 [**Releases**](../../releases) 下载最新 `PaperStudio-Setup.exe`；
-2. 双击安装，完成后直接从桌面或开始菜单启动（无命令行黑框，无需安装 Python 或 Node.js）；
-3. 直接把任意 PDF 拖进窗口，即可开始阅读、标注和记笔记！
+### Windows 安装版（推荐）
+1. 前往本仓库 [**Releases**](../../releases) 下载最新 `PaperStudio-Setup.exe`。
+2. 双击安装，完成后从桌面或开始菜单直接启动（原生 WebView2 桌面窗口，无命令行黑框，无需配置 Python 或 Node.js 环境）。
+3. 将任意 PDF 或文件夹拖入窗口，或连接已有的 Zotero / Markdown 笔记库即可开始阅读。
 
-### 方式二：从源码运行（开发者）
+### 从源码运行
 
-**环境要求**：Python 3.10+、Node.js 18+
+**环境要求**：Python 3.10+ · Node.js 18+
 
 ```bash
-# 1. 克隆仓库
-git clone https://github.com/<你的用户名>/PaperStudio.git
+git clone https://github.com/Copperplates/PaperStudio.git
 cd PaperStudio
 
-# 2. 安装 Python 依赖
 pip install -r requirements.txt
 
-# 3. 构建前端界面
 cd frontend
 npm install
 npm run build
 cd ..
 
-# 4. 启动独立桌面窗口（加 --web 可用浏览器打开）
+# 启动原生桌面窗口（添加 --web 参数可在浏览器中运行）
 python desktop.py
 ```
 
+### 构建 Windows 安装包
+```powershell
+powershell -ExecutionPolicy Bypass -File pack.ps1
+```
+将在 `dist/` 下生成独立绿色版 `PaperStudio.exe`（PyInstaller）与安装程序 `PaperStudio-Setup.exe`（Inno Setup）。
+
 ---
 
-## 本地优先与隐私安全
+## 常用快捷键
 
-- **数据 100% 留在本机**：所有 PDF、Markdown 笔记、高亮、书签与阅读记录均保存在本机（`%LOCALAPPDATA%\PaperStudio`），离线可用。
-- **密钥系统级加密**：API 密钥通过 Windows DPAPI 加密保存，绝不明文落盘。
-- **只读访问 Zotero**：通过临时副本只读查询 Zotero 文献与附件，绝不改动你的原始 Zotero 数据库。
-- **可控的外部调用**：仅在你主动发起 AI 提问、模型翻译或矩阵抽取时才发送对应片段，上下文范围可逐项勾选控制。
+| 快捷键 | 功能 |
+| :--- | :--- |
+| `Ctrl+K` | 打开全局命令面板（搜索命令与论文） |
+| `Ctrl+O` | 打开本地 PDF |
+| `Ctrl+F` / `Ctrl+Shift+F` | 当前论文页内查找 / 全库搜索 |
+| `V` / `S` | 切换选字模式 / 框选范围模式 |
+| `H` | 使用上次颜色高亮当前选区 |
+| `Ctrl+0` | 恢复自适应栏宽 |
+| `Ctrl+Enter` | 将当前选区或框选截图发送给 AI 伴读 |
+| `F` / `F11` | 切换专注阅读 / 原生全屏 |
+| `Ctrl+Tab` / `Ctrl+W` / `Ctrl+Shift+T` | 切换 / 关闭 / 恢复已关闭标签页 |
+| `Ctrl+S` | 立即保存当前笔记 |
+| `Esc` | 取消选区、关闭浮层或退出当前临时模式 |
+
+---
+
+## 技术栈
+
+- **桌面端与打包**：PyWebView (Windows Edge WebView2) · PyInstaller · Inno Setup
+- **后端服务**：FastAPI · Uvicorn · PyMuPDF (`fitz`) · SQLite · `citeproc-py` · OpenAI SDK
+- **前端界面**：React 18 · TypeScript · Vite · Tailwind CSS · `pdfjs-dist` · KaTeX · Lucide
 
 ---
 
 ## 开源协议
 
-本项目基于 [MIT License](LICENSE) 开源，欢迎提 Issue、PR 或 Star 支持！
+本项目采用 [MIT License](LICENSE) 开源，欢迎提交 Issue 与 Pull Request。
