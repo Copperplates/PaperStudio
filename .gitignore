@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pack/
+.pytest_cache/
+*.egg-info/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Build & Release outputs
+build/
+dist/
+*.log
+
+# Local user data & caches (never commit!)
+.paper_studio/
+settings.json
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
