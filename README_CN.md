@@ -20,6 +20,10 @@
   <img src="https://img.shields.io/badge/Frontend-React%2018%20%2B%20PDF.js-0284C7?style=flat-square" alt="React + PDF.js" />
 </p>
 
+<br />
+
+<img src="docs/screenshots/dual_reader.jpg" alt="PaperStudio — 双栏同步英中精读与上下文可控 AI 伴读工作台" width="100%" />
+
 </div>
 
 ---
@@ -42,11 +46,8 @@ flowchart LR
 ---
 
 <!--
-## 界面预览
+## 更多界面预览
 
-<p align="center">
-  <img src="docs/screenshots/dual_reader.png" alt="双栏同步精读工作台" width="100%" />
-</p>
 <p align="center">
   <img src="docs/screenshots/knowledge_graph.png" alt="跨论文知识图谱" width="49%" />
   <img src="docs/screenshots/comparison_matrix.png" alt="多论文横向对比矩阵" width="49%" />

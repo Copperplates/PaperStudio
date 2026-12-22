@@ -20,6 +20,10 @@ Unifying side-by-side PDF reading, layout-preserving translation, structured Mar
   <img src="https://img.shields.io/badge/Frontend-React%2018%20%2B%20PDF.js-0284C7?style=flat-square" alt="React + PDF.js" />
 </p>
 
+<br />
+
+<img src="docs/screenshots/dual_reader.jpg" alt="PaperStudio — Synchronized EN/ZH Dual-Pane Reader with Context-Aware AI Companion" width="100%" />
+
 </div>
 
 ---
@@ -42,11 +46,8 @@ flowchart LR
 ---
 
 <!--
-## Preview
+## More Screenshots
 
-<p align="center">
-  <img src="docs/screenshots/dual_reader.png" alt="Dual-Pane Bilingual Reader" width="100%" />
-</p>
 <p align="center">
   <img src="docs/screenshots/knowledge_graph.png" alt="Cross-Paper Knowledge Graph" width="49%" />
   <img src="docs/screenshots/comparison_matrix.png" alt="Literature Comparison Matrix" width="49%" />
