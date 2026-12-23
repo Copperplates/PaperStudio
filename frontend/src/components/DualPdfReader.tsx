@@ -688,23 +688,39 @@ export const DualPdfReader: React.FC<DualPdfReaderProps> = ({
       />
 
       <div className="reader-tools">
-        <button aria-pressed={toolMode==='select'} title="选字 (V)" onClick={()=>{clearSelection();setToolMode('select')}}><MousePointer2/><span>选字</span></button>
-        <button aria-pressed={toolMode==='snip'} title="框选范围 (S)" onClick={()=>{clearSelection();setToolMode('snip')}}><Crop/><span>框选</span></button>
-        <button aria-pressed={tocOpen&&drawerTab!=='search'} title="目录和批注" onClick={()=>{if(tocOpen&&drawerTab!=='search')setTocOpen(false);else{setDrawerTab('toc');setTocOpen(true)}}}><ListTree/><span>目录</span></button>
-        <button aria-pressed={tocOpen&&drawerTab==='search'} title="查找 (Ctrl+F)" onClick={()=>{if(tocOpen&&drawerTab==='search')setTocOpen(false);else{setDrawerTab('search');setTocOpen(true);requestAnimationFrame(()=>{searchInputRef.current?.focus();searchInputRef.current?.select()})}}}><Search/><span>查找</span></button>
-        <button title="上一页" onClick={()=>jumpToPage(currentPage-1)}>‹</button>
-        <input aria-label="跳至页码" className="w-9 text-center bg-transparent" key={currentPage} defaultValue={currentPage} onKeyDown={event=>{if(event.key==='Enter')event.currentTarget.blur()}} onBlur={event=>jumpToPage(Number(event.target.value)||1)}/>
-        <small>/{pageCount||'–'}</small>
-        <button title="下一页" onClick={()=>jumpToPage(currentPage+1)}>›</button>
-        <button title="缩小" onClick={()=>adjustManualZoom(-.1)}><ZoomOut/></button>
-        <button title="适宽" aria-pressed={showingFit} onClick={()=>activeRight&&!syncLock?setOtherFit(true):setFitWidth(true)}>{showingFit?'适宽':Math.round(showingScale*100)+'%'}</button>
-        <button title="放大" onClick={()=>adjustManualZoom(.1)}><ZoomIn/></button>
-        <button title="同步滚动" aria-pressed={syncLock} onClick={()=>{setOtherFit(fitWidth);setOtherScale(scale);setSyncLock(!syncLock)}}>{syncLock?<Link2/>:<Link2Off/>}<span>{syncLock?'同步':'独立'}</span></button>
-        <select aria-label="显示原文或译文" value={viewMode} className="bg-transparent" onChange={event=>{const mode=event.target.value as typeof viewMode;setViewMode(mode);setSide(mode==='zh'?'right':'left');onLocation(null,mode==='zh'?'zh':'en')}}>
-          <option value="dual">双栏</option><option value="en">原文</option><option value="zh">译文</option>
-        </select>
-        <button title="添加当前页书签" onClick={handleAddBookmark}><Bookmark/><span>书签</span></button>
-        <button title="引用和更多" onClick={()=>setMenu(!menu)}>•••</button>
+        <div className="reader-tools-group">
+          <div className="reader-segment" role="group" aria-label="交互模式">
+            <button aria-pressed={toolMode==='select'} title="选字 (V)" onClick={()=>{clearSelection();setToolMode('select')}}><MousePointer2/><span>选字</span></button>
+            <button aria-pressed={toolMode==='snip'} title="框选范围 (S)" onClick={()=>{clearSelection();setToolMode('snip')}}><Crop/><span>框选</span></button>
+          </div>
+          <i className="reader-divider" aria-hidden="true" />
+          <button aria-pressed={tocOpen&&drawerTab!=='search'} title="目录和批注" onClick={()=>{if(tocOpen&&drawerTab!=='search')setTocOpen(false);else{setDrawerTab('toc');setTocOpen(true)}}}><ListTree/><span>目录</span></button>
+          <button aria-pressed={tocOpen&&drawerTab==='search'} title="查找 (Ctrl+F)" onClick={()=>{if(tocOpen&&drawerTab==='search')setTocOpen(false);else{setDrawerTab('search');setTocOpen(true);requestAnimationFrame(()=>{searchInputRef.current?.focus();searchInputRef.current?.select()})}}}><Search/><span>查找</span></button>
+        </div>
+
+        <div className="reader-tools-group">
+          <div className="reader-stepper" role="group" aria-label="页码导航">
+            <button title="上一页" onClick={()=>jumpToPage(currentPage-1)}>‹</button>
+            <input aria-label="跳至页码" className="reader-page-input" key={currentPage} defaultValue={currentPage} onKeyDown={event=>{if(event.key==='Enter')event.currentTarget.blur()}} onBlur={event=>jumpToPage(Number(event.target.value)||1)}/>
+            <small className="reader-page-total">/ {pageCount||'–'}</small>
+            <button title="下一页" onClick={()=>jumpToPage(currentPage+1)}>›</button>
+          </div>
+          <i className="reader-divider" aria-hidden="true" />
+          <div className="reader-stepper" role="group" aria-label="缩放控制">
+            <button title="缩小" onClick={()=>adjustManualZoom(-.1)}><ZoomOut/></button>
+            <button className="reader-zoom-label" title="恢复适宽 (Ctrl+0)" aria-pressed={showingFit} onClick={()=>activeRight&&!syncLock?setOtherFit(true):setFitWidth(true)}>{showingFit?'适宽':Math.round(showingScale*100)+'%'}</button>
+            <button title="放大" onClick={()=>adjustManualZoom(.1)}><ZoomIn/></button>
+          </div>
+        </div>
+
+        <div className="reader-tools-group">
+          <button title="同步滚动" aria-pressed={syncLock} onClick={()=>{setOtherFit(fitWidth);setOtherScale(scale);setSyncLock(!syncLock)}}>{syncLock?<Link2/>:<Link2Off/>}<span>{syncLock?'同步':'独立'}</span></button>
+          <select aria-label="显示原文或译文" value={viewMode} className="reader-view-select" onChange={event=>{const mode=event.target.value as typeof viewMode;setViewMode(mode);setSide(mode==='zh'?'right':'left');onLocation(null,mode==='zh'?'zh':'en')}}>
+            <option value="dual">双栏</option><option value="en">原文</option><option value="zh">译文</option>
+          </select>
+          <button title="添加当前页书签" onClick={handleAddBookmark}><Bookmark/><span>书签</span></button>
+          <button title="引用和更多" aria-pressed={menu} onClick={()=>setMenu(!menu)}>•••</button>
+        </div>
       </div>
       {ocrStatus && !ocrStatus.has_text && (
         <div className="px-3 py-1.5 bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-900 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">

@@ -480,16 +480,16 @@ export default function App() {
 
       {/* Zotero-style Multi-Tab Paper Bar */}
       {openTabs.length > 0 && (
-        <div className="h-8 shrink-0 px-2 flex items-center gap-1 bg-[#EFEEEA] dark:bg-[#0E1116] border-b border-slate-200/90 dark:border-slate-800 overflow-x-auto select-none">
+        <div className="h-9 shrink-0 px-2 pt-1.5 flex items-end gap-1 bg-[#ECEBE6] dark:bg-[#0D1016] border-b border-slate-200/90 dark:border-slate-800 overflow-x-auto select-none">
           {openTabs.map((tabItem) => {
             const active = activeView==='reader'&&tabItem.id === activePaper?.id;
             return (
               <div
                 key={tabItem.id} onAuxClick={event=>{if(event.button===1)handleCloseTab(event,tabItem.id)}}
                 onClick={() => handleSelectPaper(tabItem)}
-                className={`group flex items-center gap-1.5 px-2.5 py-1 rounded-t-md text-[11px] max-w-[200px] shrink-0 cursor-pointer transition border-t border-x ${
+                className={`group flex items-center gap-1.5 px-3 h-7 rounded-t-lg text-xs max-w-[220px] shrink-0 cursor-pointer transition border-t border-x ${
                   active
-                    ? 'bg-white dark:bg-[#161B24] border-slate-200 dark:border-slate-700 text-indigo-700 dark:text-indigo-300 font-semibold'
+                    ? '-mb-px pb-px bg-white dark:bg-[#161B24] border-slate-200/90 dark:border-slate-700/90 text-indigo-700 dark:text-indigo-300 font-semibold shadow-[0_-1px_3px_rgba(15,23,42,0.04)]'
                     : 'bg-transparent border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
                 }`}
                 title={tabItem.title}
@@ -497,7 +497,7 @@ export default function App() {
                 <span className="truncate">{tabItem.title}</span>
                 <button
                   onClick={(e) => handleCloseTab(e, tabItem.id)}
-                  className="opacity-50 group-hover:opacity-100 hover:text-rose-500 shrink-0"
+                  className="opacity-45 group-hover:opacity-100 hover:text-rose-500 shrink-0 rounded p-0.5 hover:bg-slate-200/70 dark:hover:bg-slate-700/70"
                   title="关闭标签页"
                 >
                   <X className="w-3 h-3" />

@@ -210,12 +210,29 @@ def main() -> None:
             return True
 
     js_api = DesktopApi()
+    win_w, win_h = 1440, 900
+    win_x, win_y = None, None
+    try:
+        screens = webview.screens
+        if screens:
+            primary = screens[0]
+            avail_w = max(1080, int(primary.width))
+            avail_h = max(680, int(primary.height) - 48)
+            win_w = min(1440, max(1080, int(avail_w * 0.90)))
+            win_h = min(900, max(680, int(avail_h * 0.92)))
+            win_x = int(primary.x) + max(0, (int(primary.width) - win_w) // 2)
+            win_y = int(primary.y) + max(0, (avail_h - win_h) // 2)
+    except Exception:
+        pass
+
     win = webview.create_window(
         title="PaperStudio — 双语论文精读与知识串联工作台",
         url=url,
-        width=1480,
-        height=920,
-        min_size=(1080, 680),
+        width=win_w,
+        height=win_h,
+        x=win_x,
+        y=win_y,
+        min_size=(min(1080, win_w), min(680, win_h)),
         text_select=True,
         js_api=js_api,
     )
