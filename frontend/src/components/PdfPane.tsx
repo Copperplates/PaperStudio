@@ -139,22 +139,45 @@ const PageCanvas: React.FC<PageCanvasProps> = React.memo(
             const textContent = await page.getTextContent();
             if (cancelled) return;
 
+            const measureCanvas = document.createElement('canvas');
+            const measureCtx = measureCanvas.getContext('2d');
             const frag = document.createDocumentFragment();
             for (const item of textContent.items) {
               if (!('str' in item) || !item.str) continue;
               const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
               const fontHeight = Math.hypot(tx[2], tx[3]);
+              if (fontHeight < 1) continue;
+              const angle = Math.atan2(tx[1], tx[0]);
+              const styleInfo = textContent.styles?.[item.fontName];
+              const fontFamily = styleInfo?.fontFamily || 'serif';
+              const ascent = typeof styleInfo?.ascent === 'number' && styleInfo.ascent > 0
+                ? Math.min(1.05, Math.max(0.65, styleInfo.ascent))
+                : 0.85;
+
               const span = document.createElement('span');
               span.textContent = item.str;
-            if(match&&item.str.trim().length>3&&(match.includes(item.str.trim())||item.str.includes(match))){
-              span.style.background='rgba(250,204,21,.38)';
-            }
-              span.style.left = `${tx[4]}px`;
-              span.style.top = `${tx[5] - fontHeight}px`;
+              if (match && item.str.trim().length > 3 && (match.includes(item.str.trim()) || item.str.includes(match))) {
+                span.style.background = 'rgba(250,204,21,.38)';
+              }
+              span.style.left = `${tx[4] + Math.sin(angle) * fontHeight * ascent}px`;
+              span.style.top = `${tx[5] - Math.cos(angle) * fontHeight * ascent}px`;
               span.style.fontSize = `${fontHeight}px`;
-              span.style.fontFamily = 'sans-serif';
-              if (item.width && item.width > 0) {
-                span.style.width = `${item.width * scale}px`;
+              span.style.fontFamily = fontFamily;
+              span.style.lineHeight = '1';
+
+              let scaleX = 1;
+              const targetWidth = item.width > 0 ? item.width * scale : 0;
+              if (measureCtx && targetWidth > 0) {
+                measureCtx.font = `${fontHeight}px ${fontFamily}`;
+                const measuredWidth = measureCtx.measureText(item.str).width;
+                if (measuredWidth > 0) {
+                  scaleX = Math.max(0.2, Math.min(4, targetWidth / measuredWidth));
+                }
+              }
+              if (Math.abs(angle) > 0.01) {
+                span.style.transform = `rotate(${angle}rad) scaleX(${scaleX})`;
+              } else if (Math.abs(scaleX - 1) > 0.005) {
+                span.style.transform = `scaleX(${scaleX})`;
               }
               frag.appendChild(span);
             }
