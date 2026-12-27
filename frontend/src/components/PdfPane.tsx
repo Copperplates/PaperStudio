@@ -159,25 +159,27 @@ const PageCanvas: React.FC<PageCanvasProps> = React.memo(
               if (match && item.str.trim().length > 3 && (match.includes(item.str.trim()) || item.str.includes(match))) {
                 span.style.background = 'rgba(250,204,21,.38)';
               }
+              const baseFontSize = Math.max(fontHeight, 16);
+              const scaleY = fontHeight / baseFontSize;
               span.style.left = `${tx[4] + Math.sin(angle) * fontHeight * ascent}px`;
               span.style.top = `${tx[5] - Math.cos(angle) * fontHeight * ascent}px`;
-              span.style.fontSize = `${fontHeight}px`;
+              span.style.fontSize = `${baseFontSize}px`;
               span.style.fontFamily = fontFamily;
               span.style.lineHeight = '1';
 
-              let scaleX = 1;
+              let scaleX = scaleY;
               const targetWidth = item.width > 0 ? item.width * scale : 0;
               if (measureCtx && targetWidth > 0) {
-                measureCtx.font = `${fontHeight}px ${fontFamily}`;
+                measureCtx.font = `${baseFontSize}px ${fontFamily}`;
                 const measuredWidth = measureCtx.measureText(item.str).width;
                 if (measuredWidth > 0) {
-                  scaleX = Math.max(0.2, Math.min(4, targetWidth / measuredWidth));
+                  scaleX = Math.max(0.05, Math.min(4, targetWidth / measuredWidth));
                 }
               }
               if (Math.abs(angle) > 0.01) {
-                span.style.transform = `rotate(${angle}rad) scaleX(${scaleX})`;
-              } else if (Math.abs(scaleX - 1) > 0.005) {
-                span.style.transform = `scaleX(${scaleX})`;
+                span.style.transform = `rotate(${angle}rad) scale(${scaleX}, ${scaleY})`;
+              } else if (Math.abs(scaleX - 1) > 0.005 || Math.abs(scaleY - 1) > 0.005) {
+                span.style.transform = `scale(${scaleX}, ${scaleY})`;
               }
               frag.appendChild(span);
             }
