@@ -227,7 +227,7 @@ def main() -> None:
 
     win = webview.create_window(
         title="PaperStudio — 双语论文精读与知识串联工作台",
-        url=url,
+        url=f"{url}/?v={int(time.time())}",
         width=win_w,
         height=win_h,
         x=win_x,
