@@ -1087,12 +1087,20 @@ export const DualPdfReader: React.FC<DualPdfReaderProps> = ({
             className="flex flex-col min-w-0 h-full"
             style={{ width: viewMode === 'dual' ? `${splitRatio}%` : '100%' }}
           >
-            <div className="h-7 shrink-0 px-3 flex items-center justify-between bg-[#F7F6F2] dark:bg-[#191F2A] border-b border-slate-200/80 dark:border-slate-800 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              <span className="truncate">
-                英文原版 · {paper.title}
-              </span>
+            <div className="h-7 shrink-0 px-3 flex items-center justify-between gap-2 bg-[#F7F6F2] dark:bg-[#191F2A] border-b border-slate-200/80 dark:border-slate-800 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="truncate">英文原版 · {paper.title}</span>
+                {paper.venue && (
+                  <span
+                    title={`发表会议/期刊：${paper.venue}`}
+                    className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60"
+                  >
+                    {paper.venue}
+                  </span>
+                )}
+              </div>
               {toolMode === 'snip' && (
-                <span className="shrink-0 ml-2 px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[10px]">
+                <span className="shrink-0 px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[10px]">
                   拖拽鼠标框选公式/图表
                 </span>
               )}

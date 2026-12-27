@@ -33,6 +33,16 @@ function extractYear(p: PaperItem): number {
   return m ? Number(m[0]) : 0;
 }
 
+function formatVenue(p: PaperItem): string {
+  const venue = (p.venue || '').trim();
+  const yearMatch = (p.date || '').match(/\b(19|20)\d{2}\b/);
+  if (venue) {
+    if (/\b(19|20)\d{2}\b/.test(venue) || !yearMatch) return venue;
+    return `${venue} ${yearMatch[0]}`;
+  }
+  return yearMatch ? yearMatch[0] : '';
+}
+
 export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
   vaultPapers,
   zotero,
@@ -354,6 +364,7 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
             const starred = isStarred(p);
             const bucket = getStatusBucket(p);
             const topicLabel = (p.topic || p.folder || '').trim();
+            const venueLabel = formatVenue(p);
             return (
               <div
                 key={p.id}
@@ -372,24 +383,53 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                     : 'bg-transparent border-transparent hover:bg-slate-200/50 dark:hover:bg-slate-800/60'
                 }`}
               >
-                <div className="flex items-start justify-between gap-1.5">
-                  <div className="text-[12.5px] font-medium text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug flex-1 min-w-0">
-                    {p.title}
+                {/* Row 1: Publication Venue + EN/ZH + Star */}
+                <div className="flex items-center justify-between gap-1.5 mb-1">
+                  {venueLabel ? (
+                    <span
+                      title={`发表会议/期刊：${venueLabel}`}
+                      className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 truncate max-w-[148px]"
+                    >
+                      {venueLabel}
+                    </span>
+                  ) : (
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-200/60 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                      {p.source_type === 'local' ? '本地 PDF' : '未填出处'}
+                    </span>
+                  )}
+
+                  <div className="flex items-center gap-1 shrink-0">
+                    {p.has_en_pdf && (
+                      <span className="px-1 rounded text-[9.5px] font-medium bg-emerald-100/90 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                        EN
+                      </span>
+                    )}
+                    {p.has_zh_pdf && (
+                      <span className="px-1 rounded text-[9.5px] font-medium bg-indigo-100/90 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                        ZH
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => handleToggleStar(e, p)}
+                      title={starred ? '取消星标重点' : '设为星标重点'}
+                      className={`shrink-0 p-0.5 rounded transition ${
+                        starred
+                          ? 'text-amber-500 opacity-100'
+                          : 'text-slate-300 dark:text-slate-600 opacity-0 group-hover:opacity-100 hover:text-amber-500'
+                      }`}
+                    >
+                      <Star className={`w-3.5 h-3.5 ${starred ? 'fill-amber-400' : ''}`} />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={(e) => handleToggleStar(e, p)}
-                    title={starred ? '取消星标重点' : '设为星标重点'}
-                    className={`shrink-0 p-0.5 rounded transition ${
-                      starred
-                        ? 'text-amber-500 opacity-100'
-                        : 'text-slate-300 dark:text-slate-600 opacity-0 group-hover:opacity-100 hover:text-amber-500'
-                    }`}
-                  >
-                    <Star className={`w-3.5 h-3.5 ${starred ? 'fill-amber-400' : ''}`} />
-                  </button>
                 </div>
 
+                {/* Row 2: Paper Title */}
+                <div className="text-[12.5px] font-medium text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug">
+                  {p.title}
+                </div>
+
+                {/* Row 3: Status Dot + Clickable Topic + Reading Progress */}
                 <div className="mt-1.5 flex items-center justify-between gap-1.5 text-[10.5px] text-slate-500">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
@@ -410,7 +450,7 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                           setTopicFilter((cur) => (cur === topicLabel ? 'ALL' : topicLabel));
                         }}
                         title="点击筛选该主题"
-                        className={`px-1.5 py-0.5 rounded text-[10px] truncate max-w-[110px] transition ${
+                        className={`px-1.5 py-0.5 rounded text-[10px] truncate max-w-[130px] transition ${
                           topicFilter === topicLabel
                             ? 'bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 font-medium'
                             : 'bg-slate-200/60 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950/60'
@@ -421,22 +461,11 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1 shrink-0 tabular-nums">
-                    <span className="truncate max-w-[92px] text-[10px] text-slate-400">
-                      {progress[p.id] ? `p.${progress[p.id].furthest_page}/${progress[p.id].total_pages || '?'} ` : ''}
-                      {p.venue}
+                  {progress[p.id] && (
+                    <span className="shrink-0 tabular-nums text-[10px] text-slate-400">
+                      p.{progress[p.id].furthest_page}/{progress[p.id].total_pages || '?'}
                     </span>
-                    {p.has_en_pdf && (
-                      <span className="px-1 rounded text-[9.5px] font-medium bg-emerald-100/90 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-                        EN
-                      </span>
-                    )}
-                    {p.has_zh_pdf && (
-                      <span className="px-1 rounded text-[9.5px] font-medium bg-indigo-100/90 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-                        ZH
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
               </div>
             );
@@ -454,6 +483,7 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
             ) : (
               filteredZotero.map((item) => {
                 const active = item.id === activePaperId;
+                const venueLabel = formatVenue(item);
                 return (
                   <button
                     key={item.id}
@@ -464,10 +494,16 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                         : 'bg-transparent border-transparent hover:bg-slate-200/50 dark:hover:bg-slate-800/60'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1 mb-0.5">
-                      <span className="text-[10px] text-slate-500 truncate">
-                        {item.authors || 'Zotero 条目'}
-                      </span>
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      {venueLabel ? (
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 truncate max-w-[155px]">
+                          {venueLabel}
+                        </span>
+                      ) : (
+                        <span className="text-[10px] text-slate-500 truncate">
+                          {item.authors || 'Zotero 条目'}
+                        </span>
+                      )}
                       <div className="flex items-center gap-1 text-[10px] shrink-0">
                         {item.has_en_pdf && (
                           <span className="px-1 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
@@ -484,9 +520,9 @@ export const LibrarySidebar: React.FC<LibrarySidebarProps> = ({
                     <div className="text-xs font-medium text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug">
                       {item.title}
                     </div>
-                    {item.venue && (
-                      <div className="mt-0.5 text-[10px] text-slate-400 truncate">
-                        {item.venue} {item.date}
+                    {venueLabel && item.authors && (
+                      <div className="mt-1 text-[10px] text-slate-400 truncate">
+                        {item.authors}
                       </div>
                     )}
                   </button>
